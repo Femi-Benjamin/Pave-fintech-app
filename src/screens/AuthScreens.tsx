@@ -524,6 +524,15 @@ export function LoginScreen({
       finishLogin(response);
     },
     onError: (err: any) => {
+      // Axios errors can contain the submitted password in config.data. Log
+      // only transport metadata so browser diagnostics never expose secrets.
+      console.error("[auth] Login request failed", {
+        code: err?.code,
+        message: err?.message,
+        status: err?.response?.status,
+        url: err?.config?.url,
+        hasResponse: Boolean(err?.response),
+      });
       setError(
         getAuthErrorMessage(
           err,
