@@ -187,11 +187,12 @@ export function ProfileScreen({
     <div className="flex-1 overflow-y-auto">
       <div
         style={{
-          background: "linear-gradient(145deg, #1E1B4B 0%, #3730A3 100%)",
+          background:
+            "radial-gradient(circle at 85% -10%, rgba(99,102,241,0.45), transparent 55%), radial-gradient(circle at 5% 110%, rgba(16,185,129,0.18), transparent 50%), linear-gradient(145deg, #1E1B4B 0%, #3730A3 100%)",
         }}
         className="px-6 pt-14 pb-8 flex flex-col items-center"
       >
-        <div className="relative mb-4">
+        <div className="relative mb-4 rounded-full ring-4 ring-white/20 shadow-xl shadow-black/25">
           <Avatar
             name={fullName}
             size={80}
@@ -298,23 +299,29 @@ export function ProfileScreen({
             aria-label="Upload profile image"
             disabled={uploadImageMutation.isPending}
             onClick={() => imageInputRef.current?.click()}
-            className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-md cursor-pointer disabled:opacity-50"
+            className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-white border-2 border-[#C7D2FE] flex items-center justify-center shadow-md cursor-pointer transition-transform duration-200 hover:scale-110 active:scale-95 disabled:opacity-60 focus-visible:outline-2 focus-visible:outline-white"
           >
-            <Camera size={12} className="text-[#3730A3]" />
+            <Camera size={15} className="text-[#3730A3]" />
           </button>
         </div>
         {uploadImageMutation.isPending && (
-          <p className="text-white/80 text-xs mb-2" role="status">
+          <p className="text-white/90 text-sm mb-2" role="status">
             Uploading profile image...
           </p>
         )}
         {avatarUploadSuccess && (
-          <p className="text-emerald-300 text-xs mb-2" role="status">
+          <p
+            className="text-emerald-200 text-sm font-medium mb-2"
+            role="status"
+          >
             {avatarUploadSuccess}
           </p>
         )}
         {avatarUploadError && (
-          <p className="text-red-200 text-xs mb-2" role="alert">
+          <p
+            className="text-red-100 text-sm font-medium mb-2 text-center"
+            role="alert"
+          >
             {avatarUploadError}
           </p>
         )}
@@ -323,14 +330,14 @@ export function ProfileScreen({
           style={{
             fontFamily: "var(--font-family-display)",
             fontWeight: 700,
-            fontSize: 20,
+            fontSize: 22,
           }}
         >
           {fullName}
         </h2>
-        <p className="text-white/85 text-sm">{profileEmail}</p>
+        <p className="text-white/90 text-sm sm:text-base">{profileEmail}</p>
         {profileQuery.isError && (
-          <p role="alert" className="mt-2 text-center text-xs text-red-200">
+          <p role="alert" className="mt-2 text-center text-sm text-red-100">
             Profile refresh failed:{" "}
             {getApiErrorMessage(
               profileQuery.error,
@@ -339,7 +346,7 @@ export function ProfileScreen({
           </p>
         )}
         {profileSuccess && (
-          <p role="status" className="mt-2 text-center text-xs text-green-200">
+          <p role="status" className="mt-2 text-center text-sm text-green-100">
             {profileSuccess}
           </p>
         )}
@@ -348,7 +355,7 @@ export function ProfileScreen({
             {verificationLabel}
           </Badge>
         </div>
-        <div className="grid grid-cols-2 gap-4 mt-6 w-full">
+        <div className="grid grid-cols-2 gap-3 mt-6 w-full max-w-md">
           {[
             [
               "Goals",
@@ -358,14 +365,19 @@ export function ProfileScreen({
             ],
             ["Products", String(payingProductsCount || 1)],
           ].map(([k, v]) => (
-            <div key={k} className="text-center">
-              <div className="text-white font-bold text-xl">{v}</div>
-              <div className="text-white/80 text-xs">{k}</div>
+            <div
+              key={k}
+              className="text-center rounded-2xl bg-white/10 ring-1 ring-inset ring-white/20 py-3 backdrop-blur-sm"
+            >
+              <div className="text-white font-bold text-2xl tabular-nums">
+                {v}
+              </div>
+              <div className="text-white/90 text-sm font-medium">{k}</div>
             </div>
           ))}
         </div>
         {savingsQuery.isError && (
-          <p role="alert" className="mt-3 text-center text-xs text-red-200">
+          <p role="alert" className="mt-3 text-center text-sm text-red-100">
             {getApiErrorMessage(
               savingsQuery.error,
               "Unable to load your savings summary.",
@@ -374,11 +386,12 @@ export function ProfileScreen({
         )}
       </div>
 
-      <div className="px-6 py-5 flex flex-col gap-2">
+      <div className="px-6 py-6 flex flex-col gap-2.5 w-full max-w-2xl mx-auto stagger">
         {[
           {
             icon: <User size={18} />,
             label: "Personal Information",
+            group: "Account",
             color: "#3730A3",
             bg: "#EEF2FF",
             panel: "personal" as const,
@@ -386,20 +399,23 @@ export function ProfileScreen({
           {
             icon: <Shield size={18} />,
             label: "KYC & Verification",
-            color: "#059669",
+            group: "Account",
+            color: "#047857",
             bg: "#ECFDF5",
             panel: "kyc" as const,
           },
           {
             icon: <Landmark size={18} />,
             label: "Bank Accounts",
-            color: "#D97706",
+            group: "Account",
+            color: "#B45309",
             bg: "#FFFBEB",
             panel: "bank" as const,
           },
           {
             icon: <Bell size={18} />,
             label: "Notifications",
+            group: "Preferences & security",
             color: "#7C3AED",
             bg: "#F5F3FF",
             panel: "notifications" as const,
@@ -407,6 +423,7 @@ export function ProfileScreen({
           {
             icon: <Lock size={18} />,
             label: "Security & Password",
+            group: "Preferences & security",
             color: "#0891B2",
             bg: "#ECFEFF",
             panel: "security" as const,
@@ -414,6 +431,7 @@ export function ProfileScreen({
           {
             icon: <Settings size={18} />,
             label: "Settings",
+            group: "Preferences & security",
             color: "#4F46E5",
             bg: "#EEF2FF",
             panel: "settings-nav" as const,
@@ -421,6 +439,7 @@ export function ProfileScreen({
           {
             icon: <HelpCircle size={18} />,
             label: "Help & Support",
+            group: "Support",
             color: "#374151",
             bg: "#F3F4F6",
             panel: "help" as const,
@@ -428,48 +447,60 @@ export function ProfileScreen({
           {
             icon: <BookOpen size={18} />,
             label: "Terms & Privacy",
+            group: "Support",
             color: "#374151",
             bg: "#F3F4F6",
             panel: "terms" as const,
           },
-        ].map((item) => (
-          <button
-            key={item.label}
-            onClick={() => {
-              if ((item.panel as string) === "settings-nav") {
-                onNav("settings");
-              } else if (item.panel === "personal") {
-                openProfileEditor();
-              } else {
-                setActivePanel(item.panel as ProfilePanel);
-                if (item.panel === "bank") void accountDetailsQuery.refetch();
-              }
-            }}
-            className="flex items-center gap-4 p-4 bg-white rounded-xl border border-[#E2E6F3] hover:bg-[#F9FAFB] transition-colors cursor-pointer"
-          >
-            <div
-              className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
-              style={{ background: item.bg, color: item.color }}
+        ].map((item, index, items) => (
+          <React.Fragment key={item.label}>
+            {(index === 0 || items[index - 1].group !== item.group) && (
+              <p className="px-1 pt-3 first:pt-0 text-xs font-bold uppercase tracking-wider text-[#4B5563]">
+                {item.group}
+              </p>
+            )}
+            <button
+              onClick={() => {
+                if ((item.panel as string) === "settings-nav") {
+                  onNav("settings");
+                } else if (item.panel === "personal") {
+                  openProfileEditor();
+                } else {
+                  setActivePanel(item.panel as ProfilePanel);
+                  if (item.panel === "bank") void accountDetailsQuery.refetch();
+                }
+              }}
+              className="group pave-card pave-card-interactive !rounded-xl flex items-center gap-4 p-4 text-left cursor-pointer"
             >
-              {item.icon}
-            </div>
-            <span className="flex-1 text-left text-sm font-medium text-[#0D0F1C]">
-              {item.label}
-            </span>
-            <ChevronRight size={16} className="text-[#D1D5DB]" />
-          </button>
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ring-1 ring-black/5"
+                style={{ background: item.bg, color: item.color }}
+              >
+                {item.icon}
+              </div>
+              <span className="flex-1 text-left text-[15px] font-semibold text-[#0D0F1C]">
+                {item.label}
+              </span>
+              <ChevronRight
+                size={18}
+                className="text-[#6B7280] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#3730A3]"
+              />
+            </button>
+          </React.Fragment>
         ))}
         <button
           onClick={() => {
             logout();
             onNav("login");
           }}
-          className="flex items-center gap-4 p-4 bg-[#FEF2F2] rounded-xl border border-[#FCA5A5] mt-2 hover:bg-[#FEE2E2] transition-colors cursor-pointer"
+          className="flex items-center gap-4 p-4 bg-[#FEF2F2] rounded-xl border border-[#FCA5A5] mt-4 hover:bg-[#FEE2E2] hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#FEF2F2] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center ring-1 ring-[#FCA5A5]/60">
             <LogOut size={18} className="text-[#DC2626]" />
           </div>
-          <span className="text-sm font-medium text-[#DC2626]">Sign Out</span>
+          <span className="text-[15px] font-semibold text-[#B91C1C]">
+            Sign Out
+          </span>
         </button>
         <div className="h-4" />
       </div>
@@ -494,7 +525,7 @@ export function ProfileScreen({
               transition={{ type: "tween", duration: 0.24 }}
               className="flex h-full w-full max-w-xl flex-col bg-[#F7F8FF] shadow-2xl"
             >
-              <header className="flex shrink-0 items-center justify-between border-b border-[#E8EAF4] bg-white px-5 py-4 sm:px-7">
+              <header className="flex shrink-0 items-center justify-between border-b border-[#E2E6F3] bg-white px-5 py-4 sm:px-7">
                 <div className="flex min-w-0 items-center gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#3730A3]">
                     {activePanel === "personal" && <User size={19} />}
@@ -513,7 +544,7 @@ export function ProfileScreen({
                     >
                       {panelTitles[activePanel]}
                     </h2>
-                    <p className="text-xs text-[#4B5563]">
+                    <p className="text-[13px] text-[#4B5563]">
                       {panelDescriptions[activePanel]}
                     </p>
                   </div>
@@ -522,7 +553,7 @@ export function ProfileScreen({
                   type="button"
                   aria-label="Close panel"
                   onClick={() => setActivePanel(null)}
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F1F3FB] text-[#374151] transition-colors hover:bg-[#E7E9F4]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F1F3FB] text-[#374151] transition-all duration-200 hover:bg-[#E0E7FF] hover:text-[#312E81] active:scale-90"
                 >
                   <X size={18} />
                 </button>
@@ -531,7 +562,7 @@ export function ProfileScreen({
               <div className="flex-1 overflow-y-auto px-5 pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] sm:px-7 sm:pt-7 lg:pb-8">
                 {activePanel === "personal" && (
                   <div className="space-y-5">
-                    <div className="rounded-2xl border border-[#E8EAF4] bg-white p-5">
+                    <div className="rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-5">
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
                         Account details
                       </p>
@@ -542,7 +573,7 @@ export function ProfileScreen({
                         {profileEmail}
                       </p>
                     </div>
-                    <div className="rounded-2xl border border-[#E8EAF4] bg-white p-5">
+                    <div className="rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-5">
                       <h3 className="mb-4 text-sm font-bold text-[#0D0F1C]">
                         Contact information
                       </h3>
@@ -598,7 +629,7 @@ export function ProfileScreen({
 
                 {activePanel === "kyc" && (
                   <div className="space-y-4">
-                    <section className="rounded-2xl border border-[#E8EAF4] bg-white p-5">
+                    <section className="rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-5">
                       <div className="flex items-center gap-3">
                         <div
                           className={`flex h-11 w-11 items-center justify-center rounded-xl ${
@@ -614,7 +645,7 @@ export function ProfileScreen({
                           )}
                         </div>
                         <div>
-                          <p className="text-xs text-[#4B5563]">
+                          <p className="text-[13px] text-[#4B5563]">
                             Verification status
                           </p>
                           <p className="mt-0.5 font-bold text-[#0D0F1C]">
@@ -628,7 +659,7 @@ export function ProfileScreen({
                         verified details.
                       </p>
                     </section>
-                    <section className="rounded-2xl border border-[#E8EAF4] bg-white p-5">
+                    <section className="rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-5">
                       <h3 className="font-semibold text-[#0D0F1C]">
                         Verification steps
                       </h3>
@@ -662,7 +693,7 @@ export function ProfileScreen({
 
                 {activePanel === "bank" && (
                   <section
-                    className="rounded-2xl border border-[#E8EAF4] bg-white p-5"
+                    className="rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-5"
                     aria-live="polite"
                   >
                     <div className="mb-5 flex items-center gap-3">
@@ -673,7 +704,7 @@ export function ProfileScreen({
                         <h3 className="font-bold text-[#0D0F1C]">
                           PAVEPADI account
                         </h3>
-                        <p className="text-xs text-[#4B5563]">
+                        <p className="text-[13px] text-[#4B5563]">
                           Account details for transfers
                         </p>
                       </div>
@@ -759,13 +790,13 @@ export function ProfileScreen({
                     ].map((setting) => (
                       <div
                         key={setting.label}
-                        className="flex items-center justify-between gap-4 rounded-2xl border border-[#E8EAF4] bg-white p-5"
+                        className="flex items-center justify-between gap-4 rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-5"
                       >
                         <div>
-                          <h3 className="text-sm font-semibold text-[#0D0F1C]">
+                          <h3 className="text-[15px] font-semibold text-[#0D0F1C]">
                             {setting.label}
                           </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
+                          <p className="mt-1 text-[13px] leading-relaxed text-[#4B5563]">
                             {setting.description}
                           </p>
                         </div>
@@ -775,19 +806,19 @@ export function ProfileScreen({
                           aria-checked={setting.value}
                           aria-label={setting.label}
                           onClick={setting.toggle}
-                          className={`relative h-6 w-11 shrink-0 rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
-                            setting.value ? "bg-emerald-600" : "bg-slate-300"
+                          className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${
+                            setting.value ? "bg-emerald-600" : "bg-slate-500"
                           }`}
                         >
                           <span
-                            className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${
+                            className={`absolute left-1 top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${
                               setting.value ? "translate-x-5" : "translate-x-0"
                             }`}
                           />
                         </button>
                       </div>
                     ))}
-                    <p className="px-1 text-xs leading-relaxed text-[#4B5563]">
+                    <p className="px-1 text-[13px] leading-relaxed text-[#4B5563]">
                       These preferences are saved on this device.
                     </p>
                   </div>
@@ -795,7 +826,7 @@ export function ProfileScreen({
 
                 {activePanel === "security" && (
                   <div className="space-y-4">
-                    <section className="rounded-2xl border border-[#E8EAF4] bg-white p-5">
+                    <section className="rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-5">
                       <div className="flex items-start gap-3">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-50 text-cyan-700">
                           <Lock size={18} />
@@ -804,7 +835,7 @@ export function ProfileScreen({
                           <h3 className="text-sm font-semibold text-[#0D0F1C]">
                             Password
                           </h3>
-                          <p className="mt-1 text-xs leading-relaxed text-[#4B5563]">
+                          <p className="mt-1 text-[13px] leading-relaxed text-[#4B5563]">
                             Reset your password using the email associated with
                             your account.
                           </p>
@@ -838,7 +869,7 @@ export function ProfileScreen({
                         </div>
                         <div>
                           <h3 className="font-bold">How can we help?</h3>
-                          <p className="mt-1 text-xs text-white/75">
+                          <p className="mt-1 text-sm text-white/90">
                             Find quick answers about using PAVEPADI.
                           </p>
                         </div>
@@ -857,7 +888,7 @@ export function ProfileScreen({
                         </div>
                         <div>
                           <h3 className="font-bold">Terms & Privacy</h3>
-                          <p className="mt-1 text-xs text-white/75">
+                          <p className="mt-1 text-sm text-white/90">
                             Key information for using PAVEPADI.
                           </p>
                         </div>
@@ -876,10 +907,10 @@ export function ProfileScreen({
                             role="tab"
                             aria-selected={legalDoc === slug}
                             onClick={() => setLegalDoc(slug)}
-                            className={`rounded-lg px-2 py-2 text-xs font-bold ${
+                            className={`rounded-lg px-2 py-2.5 text-sm font-bold transition-all duration-200 ${
                               legalDoc === slug
-                                ? "bg-white text-[#3730A3] shadow-sm"
-                                : "text-[#6B7280]"
+                                ? "bg-white text-[#312E81] shadow-sm"
+                                : "text-[#4B5563] hover:bg-white/60 hover:text-[#312E81]"
                             }`}
                           >
                             {LEGAL_DOCUMENTS[slug].title
@@ -889,14 +920,14 @@ export function ProfileScreen({
                         ),
                       )}
                     </div>
-                    <div className="rounded-2xl border border-[#E8EAF4] bg-white p-4">
+                    <div className="rounded-2xl border border-[#E2E6F3] bg-white shadow-[var(--shadow-card)] p-4">
                       <LegalDocumentView doc={LEGAL_DOCUMENTS[legalDoc]} />
                     </div>
                     <a
                       href={`/${legalDoc}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block text-center text-xs font-semibold text-[#3730A3] underline"
+                      className="block text-center text-sm font-semibold text-[#312E81] underline underline-offset-4 hover:text-[#3730A3]"
                     >
                       Open this page on its own
                     </a>
@@ -1021,7 +1052,7 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
   return (
     <div className="flex-1 flex flex-col overflow-y-auto">
       <ScreenHeader title="Settings" onBack={() => onNav("profile")} />
-      <div className="flex-1 px-6 py-5 flex flex-col gap-4">
+      <div className="flex-1 px-6 py-6 flex flex-col gap-4 w-full max-w-2xl mx-auto stagger">
         <InstallAppButton />
         {[
           {
@@ -1039,13 +1070,13 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
         ].map((s) => (
           <div
             key={s.label}
-            className="flex items-center justify-between p-4 bg-white rounded-xl border border-[#E2E6F3]"
+            className="pave-card !rounded-xl flex items-center justify-between gap-4 p-4"
           >
             <div>
-              <div className="text-sm font-medium text-[#0D0F1C]">
+              <div className="text-[15px] font-semibold text-[#0D0F1C]">
                 {s.label}
               </div>
-              <div className="text-xs text-[#6B7280]">{s.desc}</div>
+              <div className="text-[13px] text-[#4B5563]">{s.desc}</div>
             </div>
             <button
               onClick={() => {
@@ -1059,20 +1090,20 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
                 );
               }}
               aria-pressed={s.val}
-              className={`relative w-11 h-6 rounded-full transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${s.val ? "bg-emerald-600" : "bg-slate-300"}`}
+              className={`relative w-11 h-6 shrink-0 rounded-full transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 ${s.val ? "bg-emerald-600" : "bg-slate-500"}`}
             >
               <div
-                className={`absolute left-1 top-1 w-4 h-4 rounded-full bg-white shadow-sm transition-transform ${s.val ? "translate-x-5" : "translate-x-0"}`}
+                className={`absolute left-1 top-1 w-4 h-4 rounded-full bg-white shadow-sm transition-transform duration-200 ${s.val ? "translate-x-5" : "translate-x-0"}`}
               />
             </button>
           </div>
         ))}
-        <div className="bg-white rounded-xl border border-[#E2E6F3] overflow-hidden">
+        <div className="pave-card !rounded-xl overflow-hidden">
           {[
             ["Change PIN", "#3730A3"],
             ["Change Password", "#3730A3"],
-            ["Two-Factor Auth", "#059669"],
-            ["Question & Answer Security", "#059669"],
+            ["Two-Factor Auth", "#047857"],
+            ["Question & Answer Security", "#047857"],
             ["Active Sessions", "#374151"],
           ].map(([label, color]) => (
             <button
@@ -1087,24 +1118,27 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
                   setSecurityMessage("");
                 }
               }}
-              className="w-full flex items-center justify-between px-4 py-3.5 hover:bg-[#F9FAFB] border-b border-[#F9FAFB] last:border-0 cursor-pointer"
+              className="group w-full flex items-center justify-between px-4 py-4 hover:bg-[#F5F6FD] border-b border-[#EDF0FA] last:border-0 cursor-pointer transition-colors duration-200"
             >
               <span
-                className="text-sm font-medium"
+                className="text-[15px] font-semibold"
                 style={{ color: color as string }}
               >
                 {label}
               </span>
-              <ChevronRight size={16} className="text-[#D1D5DB]" />
+              <ChevronRight
+                size={18}
+                className="text-[#6B7280] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#3730A3]"
+              />
             </button>
           ))}
         </div>
         {mfaOpen && (
-          <section className="rounded-xl border border-[#E2E6F3] bg-white p-4">
-            <h3 className="mb-1 text-sm font-semibold text-[#0D0F1C]">
+          <section className="pave-card !rounded-xl p-4 animate-scale-in">
+            <h3 className="mb-1 text-[15px] font-semibold text-[#0D0F1C]">
               Verify MFA token
             </h3>
-            <p className="mb-3 text-xs text-[#4B5563]">
+            <p className="mb-3 text-[13px] text-[#4B5563]">
               Enter the TOTP code from your authenticator app.
             </p>
             <Input
@@ -1144,11 +1178,11 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
           </section>
         )}
         {securityAnswerOpen && (
-          <section className="rounded-xl border border-[#E2E6F3] bg-white p-4">
-            <h3 className="mb-1 text-sm font-semibold text-[#0D0F1C]">
+          <section className="pave-card !rounded-xl p-4 animate-scale-in">
+            <h3 className="mb-1 text-[15px] font-semibold text-[#0D0F1C]">
               Verify security answer
             </h3>
-            <p className="mb-3 text-xs text-[#4B5563]">
+            <p className="mb-3 text-[13px] text-[#4B5563]">
               Enter the answer to the security question on your account.
             </p>
             <Input
@@ -1196,11 +1230,11 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
             </div>
           </section>
         )}
-        <section className="rounded-xl border border-red-200 bg-white p-4">
-          <h3 className="mb-1 text-sm font-semibold text-red-700">
+        <section className="rounded-xl border border-red-300 bg-red-50/40 p-4">
+          <h3 className="mb-1 text-[15px] font-semibold text-red-800">
             Deactivate account
           </h3>
-          <p className="mb-3 text-xs text-[#4B5563]">
+          <p className="mb-3 text-[13px] text-[#4B5563]">
             Submitting this request deactivates and blocks your PAVEPADI account
             on the server, halting active sessions and wallet access.
           </p>
@@ -1224,19 +1258,26 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
             )}
           </PaveBtn>
         </section>
-        <div className="bg-[#F1F3FB] rounded-xl p-3 text-center text-xs text-[#6B7280]">
+        <div className="bg-[#F1F3FB] rounded-xl p-3 text-center text-[13px] text-[#4B5563]">
           PAVEPADI v2.0.1 · Member ID: PAV-20240614
         </div>
       </div>
 
       {showDeleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-red-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs animate-fade-in">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="deactivate-account-title"
+            className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl border border-red-100 animate-scale-in"
+          >
             <div className="flex items-center gap-3 text-red-600 mb-3">
               <AlertTriangle size={24} />
-              <h3 className="text-lg font-bold">Deactivate PAVEPADI Account</h3>
+              <h3 id="deactivate-account-title" className="text-lg font-bold">
+                Deactivate PAVEPADI Account
+              </h3>
             </div>
-            <p className="text-sm text-[#4B5563] leading-relaxed mb-4">
+            <p className="text-[15px] text-[#374151] leading-relaxed mb-4">
               Are you sure you want to deactivate your account? This action
               toggles your account status to blocked on the server, halts active
               sessions, and signs you out. Once deactivated, logging in is
