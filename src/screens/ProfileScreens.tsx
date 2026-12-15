@@ -492,7 +492,7 @@ export function ProfileScreen({
         >
           Profile Settings
         </h3>
-        <div className="stagger grid grid-cols-1 items-start gap-x-8 gap-y-8 lg:grid-cols-2">
+        <div className="stagger grid grid-cols-1 items-start gap-x-8 gap-y-8 lg:grid-cols-2 lg:grid-rows-[auto_1fr]">
           <section
             aria-labelledby="profile-account-heading"
             className="lg:col-start-1 lg:row-start-1"
@@ -630,7 +630,7 @@ export function ProfileScreen({
             logout();
             onNav("login");
           }}
-          className="flex w-full lg:col-start-1 lg:row-start-2 items-center gap-4 rounded-2xl border border-[#FCA5A5] bg-[#FEF2F2] p-4 transition-all duration-200 hover:bg-[#FEE2E2] hover:shadow-md active:scale-[0.99] cursor-pointer"
+          className="flex w-full lg:-mt-5 lg:col-start-1 lg:row-start-2 items-center gap-4 rounded-2xl border border-[#FCA5A5] bg-[#FEF2F2] p-4 transition-all duration-200 hover:bg-[#FEE2E2] hover:shadow-md active:scale-[0.99] cursor-pointer"
         >
           <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-[#FCA5A5]/60">
             <LogOut size={20} className="text-[#DC2626]" />
