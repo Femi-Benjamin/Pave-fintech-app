@@ -321,7 +321,7 @@ export function HomeScreen({
                   }`}
                 >
                   <div
-                    className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center ring-1 ring-black/5 shadow-sm transition-transform duration-200 ${
+                    className={`row-chip w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center ring-1 ring-black/5 shadow-sm transition-transform duration-200 ${
                       a.disabled ? "" : "group-hover:scale-110"
                     }`}
                     style={{ background: a.bg, color: a.color }}

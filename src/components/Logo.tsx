@@ -18,7 +18,7 @@ export function BrandText({
 }) {
   return (
     <span className={`inline-flex font-display font-extrabold ${className}`}>
-      <span className={variant === "light" ? "text-white" : "text-black"}>
+      <span className={variant === "light" ? "text-white" : "text-black dark:text-white"}>
         PAVE
       </span>
       <span

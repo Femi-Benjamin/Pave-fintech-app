@@ -1,0 +1,227 @@
+/* AUTO-GENERATED dark theme for the signed-in app (scoped to .dark .app-theme).
+   Tailwind arbitrary colours are remapped by exact class token; re-generate if new colours are added. */
+.dark .app-theme [class~="bg-[#F7F8FF]"]{background-color:#0A0B18!important}
+.dark .app-theme [class~="border-[#D5DAEE]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="bg-[#E0E7FF]"]{background-color:#242850!important}
+.dark .app-theme [class~="bg-white"]{background-color:#111327!important}
+.dark .app-theme [class~="border-[#E2E6F3]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="bg-[#F1F3FB]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="hover:bg-[#EEF2FF]"]:hover{background-color:#242850!important}
+.dark .app-theme [class~="text-[#0D0F1C]"]{color:#F1F3FF!important}
+.dark .app-theme [class~="text-[#4B5563]"]{color:#B8C0D6!important}
+.dark .app-theme [class~="bg-[#3730A3]"]{background-color:#4F46E5!important}
+.dark .app-theme [class~="text-[#6B7280]"]{color:#A3ACC4!important}
+.dark .app-theme [class~="bg-[#E5E7EB]"]{background-color:#242850!important}
+.dark .app-theme [class~="bg-[#EEF2FF]"]{background-color:#242850!important}
+.dark .app-theme [class~="text-[#374151]"]{color:#D5DAEC!important}
+.dark .app-theme [class~="bg-[#FFFBEB]"]{background-color:rgba(245,158,11,0.15)!important}
+.dark .app-theme [class~="text-[#D97706]"]{color:#FBBF24!important}
+.dark .app-theme [class~="text-[#92400E]"]{color:#FCD34D!important}
+.dark .app-theme [class~="border-[#3730A3]"]{border-color:#6366F1!important}
+.dark .app-theme [class~="border-[#E5E7EB]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="hover:border-[#C7D2FE]"]:hover{border-color:rgba(129,140,248,0.38)!important}
+.dark .app-theme [class~="border-[#D1D5DB]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="bg-[#ECFDF5]"]{background-color:rgba(16,185,129,0.15)!important}
+.dark .app-theme [class~="bg-[#F9FAFB]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="hover:bg-[#F1F3FB]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-[#059669]"]{color:#34D399!important}
+.dark .app-theme [class~="text-[#3730A3]"]{color:#A5B4FC!important}
+.dark .app-theme [class~="text-green-700"]{color:#6EE7B7!important}
+.dark .app-theme [class~="text-red-600"]{color:#F87171!important}
+.dark .app-theme [class~="hover:bg-[#F9FAFB]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="hover:text-[#3730A3]"]:hover{color:#A5B4FC!important}
+.dark .app-theme [class~="hover:border-[#A5B4FC]"]:hover{border-color:rgba(129,140,248,0.38)!important}
+.dark .app-theme [class~="text-[#1F2937]"]{color:#F1F3FF!important}
+.dark .app-theme [class~="hover:bg-[#F5F6FD]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-[#0F172A]"]{color:#F1F3FF!important}
+.dark .app-theme [class~="text-[#475569]"]{color:#D5DAEC!important}
+.dark .app-theme [class~="bg-[#E2E8F0]"]{background-color:#242850!important}
+.dark .app-theme [class~="text-[#334155]"]{color:#D5DAEC!important}
+.dark .app-theme [class~="text-[#047857]"]{color:#6EE7B7!important}
+.dark .app-theme [class~="bg-emerald-50"]{background-color:rgba(16,185,129,0.15)!important}
+.dark .app-theme [class~="text-emerald-700"]{color:#6EE7B7!important}
+.dark .app-theme [class~="border-emerald-200"]{border-color:rgba(52,211,153,0.38)!important}
+.dark .app-theme [class~="border-[#C7D2FE]"]{border-color:rgba(129,140,248,0.38)!important}
+.dark .app-theme [class~="bg-indigo-50"]{background-color:#242850!important}
+.dark .app-theme [class~="bg-[#FAFBFF]"]{background-color:#0A0B18!important}
+.dark .app-theme [class~="border-[#EDF0FA]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="hover:bg-[#F1F3FF]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="bg-[#D1FAE5]"]{background-color:rgba(16,185,129,0.15)!important}
+.dark .app-theme [class~="bg-[#EEF0F8]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-[#312E81]"]{color:#C7D2FE!important}
+.dark .app-theme [class~="text-[#7C3AED]"]{color:#C4B5FD!important}
+.dark .app-theme [class~="hover:bg-gray-50"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="bg-gray-200"]{background-color:#242850!important}
+.dark .app-theme [class~="text-[#DC2626]"]{color:#F87171!important}
+.dark .app-theme [class~="text-gray-800"]{color:#F1F3FF!important}
+.dark .app-theme [class~="text-gray-500"]{color:#A3ACC4!important}
+.dark .app-theme [class~="bg-[#F8F9FE]"]{background-color:#0A0B18!important}
+.dark .app-theme [class~="bg-red-50"]{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="text-red-700"]{color:#FCA5A5!important}
+.dark .app-theme [class~="border-red-200"]{border-color:rgba(248,113,113,0.38)!important}
+.dark .app-theme [class~="text-gray-900"]{color:#F1F3FF!important}
+.dark .app-theme [class~="text-gray-400"]{color:#8F99B3!important}
+.dark .app-theme [class~="bg-gray-100"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="border-gray-100"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="text-red-500"]{color:#F87171!important}
+.dark .app-theme [class~="hover:bg-[#E0E7FF]"]:hover{background-color:#242850!important}
+.dark .app-theme [class~="bg-green-100"]{background-color:rgba(16,185,129,0.15)!important}
+.dark .app-theme [class~="bg-red-100"]{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="bg-slate-50"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="border-slate-200"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="text-slate-600"]{color:#B8C0D6!important}
+.dark .app-theme [class~="hover:bg-red-100"]:hover{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="bg-[#F5F3FF]"]{background-color:rgba(139,92,246,0.18)!important}
+.dark .app-theme [class~="border-[#DDD6FE]"]{border-color:rgba(129,140,248,0.38)!important}
+.dark .app-theme [class~="text-[#6D28D9]"]{color:#C4B5FD!important}
+.dark .app-theme [class~="hover:text-gray-600"]:hover{color:#B8C0D6!important}
+.dark .app-theme [class~="hover:bg-gray-100"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-gray-700"]{color:#D5DAEC!important}
+.dark .app-theme [class~="border-gray-200"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="focus:border-[#3730A3]"]:focus{border-color:#6366F1!important}
+.dark .app-theme [class~="text-gray-600"]{color:#B8C0D6!important}
+.dark .app-theme [class~="hover:bg-[#312E81]"]:hover{background-color:#3F3CB5!important}
+.dark .app-theme [class~="border-gray-300"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="border-[#7C3AED]"]{border-color:#8B5CF6!important}
+.dark .app-theme [class~="focus:border-[#7C3AED]"]:focus{border-color:#8B5CF6!important}
+.dark .app-theme [class~="bg-green-50"]{background-color:rgba(16,185,129,0.15)!important}
+.dark .app-theme [class~="text-green-800"]{color:#6EE7B7!important}
+.dark .app-theme [class~="border-green-200"]{border-color:rgba(52,211,153,0.38)!important}
+.dark .app-theme [class~="text-red-800"]{color:#FCA5A5!important}
+.dark .app-theme [class~="text-red-900"]{color:#FCA5A5!important}
+.dark .app-theme [class~="text-green-600"]{color:#6EE7B7!important}
+.dark .app-theme [class~="bg-[#DDD6FE]"]{background-color:#242850!important}
+.dark .app-theme [class~="bg-gray-50"]{background-color:#1A1D38!important}
+.dark .app-theme .group:hover [class~="group-hover:bg-[#EEF2FF]"]{background-color:#242850!important}
+.dark .app-theme .group:hover [class~="group-hover:text-[#3730A3]"]{color:#A5B4FC!important}
+.dark .app-theme [class~="border-[#FCA5A5]"]{border-color:rgba(248,113,113,0.4)!important}
+.dark .app-theme [class~="bg-[#FEF2F2]"]{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="hover:bg-[#FEE2E2]"]:hover{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="text-[#B91C1C]"]{color:#FCA5A5!important}
+.dark .app-theme [class~="hover:text-[#312E81]"]:hover{color:#C7D2FE!important}
+.dark .app-theme [class~="text-emerald-600"]{color:#6EE7B7!important}
+.dark .app-theme [class~="bg-amber-50"]{background-color:rgba(245,158,11,0.15)!important}
+.dark .app-theme [class~="text-amber-600"]{color:#FCD34D!important}
+.dark .app-theme [class~="bg-[#EEF0FA]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="border-red-300"]{border-color:rgba(248,113,113,0.38)!important}
+.dark .app-theme [class~="border-red-100"]{border-color:rgba(248,113,113,0.38)!important}
+.dark .app-theme [class~="bg-slate-100"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="hover:bg-slate-200"]:hover{background-color:#242850!important}
+.dark .app-theme [class~="bg-[#F8FAFC]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="bg-amber-100"]{background-color:rgba(245,158,11,0.15)!important}
+.dark .app-theme [class~="text-amber-700"]{color:#FCD34D!important}
+.dark .app-theme [class~="border-amber-200"]{border-color:rgba(251,191,36,0.38)!important}
+.dark .app-theme [class~="text-amber-900"]{color:#FCD34D!important}
+.dark .app-theme [class~="border-[#E2E8F0]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="border-[#F1F5F9]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="text-[#64748B]"]{color:#A3ACC4!important}
+.dark .app-theme [class~="border-[#CBD5E1]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="hover:border-[#3730A3]"]:hover{border-color:#6366F1!important}
+.dark .app-theme [class~="text-emerald-800"]{color:#6EE7B7!important}
+.dark .app-theme [class~="hover:bg-[#F1F5F9]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-[#94A3B8]"]{color:#A3ACC4!important}
+.dark .app-theme [class~="hover:text-[#0F172A]"]:hover{color:#F1F3FF!important}
+.dark .app-theme [class~="hover:bg-[#F8FAFC]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="bg-[#F1F5F9]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="border-[#A5F3FC]"]{border-color:rgba(34,211,238,0.35)!important}
+.dark .app-theme [class~="text-[#0E7490]"]{color:#67E8F9!important}
+.dark .app-theme [class~="text-[#155E75]"]{color:#67E8F9!important}
+.dark .app-theme [class~="hover:text-[#155E75]"]:hover{color:#67E8F9!important}
+.dark .app-theme [class~="border-[#CFFAFE]"]{border-color:rgba(34,211,238,0.35)!important}
+.dark .app-theme [class~="text-[#0891B2]"]{color:#67E8F9!important}
+.dark .app-theme [class~="hover:bg-[#F7F8FF]"]:hover{background-color:#0A0B18!important}
+.dark .app-theme [class~="border-[#E0E7FF]"]{border-color:rgba(129,140,248,0.38)!important}
+.dark .app-theme [class~="text-[#E5E7EB]"]{color:#F1F3FF!important}
+.dark .app-theme [class~="bg-[#D1D5DB]"]{background-color:#242850!important}
+.dark .app-theme [class~="hover:text-[#0D0F1C]"]:hover{color:#F1F3FF!important}
+.dark .app-theme [class~="hover:bg-[#F8F9FD]"]:hover{background-color:#0A0B18!important}
+.dark .app-theme [class~="bg-[#F8F9FD]"]{background-color:#0A0B18!important}
+.dark .app-theme [class~="bg-[#F5F6FF]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="hover:bg-[#F5F6FF]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="hover:text-[#1E1B4B]"]:hover{color:#F1F3FF!important}
+.dark .app-theme [class~="text-[#991B1B]"]{color:#FCA5A5!important}
+.dark .app-theme [class~="bg-[#F3F4FB]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-[#1E1B4B]"]{color:#F1F3FF!important}
+.dark .app-theme [class~="active:bg-[#EEF2FF]"]:active{background-color:#242850!important}
+.dark .app-theme [class~="border-[#EEF0FA]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="hover:text-[#DC2626]"]:hover{color:#F87171!important}
+.dark .app-theme [class~="bg-[#FEE2E2]"]{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="border-[#E7E9F7]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="border-[#DDE0F5]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="bg-[#F3F4F6]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="bg-[#E4E7F7]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-[#A5B4FC]"]{color:#A5B4FC!important}
+.dark .app-theme [class~="focus-within:border-[#3730A3]"]:focus-within{border-color:#6366F1!important}
+.dark .app-theme [class~="disabled:bg-[#C7CBEE]"]:disabled{background-color:#242850!important}
+.dark .app-theme [class~="bg-[#FEF3C7]"]{background-color:rgba(245,158,11,0.15)!important}
+.dark .app-theme [class~="hover:bg-white"]:hover{background-color:#111327!important}
+.dark .app-theme [class~="disabled:text-[#6B7280]"]:disabled{color:#A3ACC4!important}
+.dark .app-theme [class~="text-[#111827]"]{color:#F1F3FF!important}
+.dark .app-theme [class~="focus-within:bg-white"]:focus-within{background-color:#111327!important}
+.dark .app-theme [class~="placeholder:text-[#C0C4D6]"]::placeholder{color:#8F99B3!important}
+.dark .app-theme [class~="bg-[#E5E7F6]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="bg-[#F7F8FC]"]{background-color:#0A0B18!important}
+.dark .app-theme [class~="border-[#E9ECF5]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="placeholder:text-[#6B7280]"]::placeholder{color:#A3ACC4!important}
+.dark .app-theme [class~="hover:bg-[#E5E7EB]"]:hover{background-color:#242850!important}
+.dark .app-theme [class~="border-[#FDE68A]"]{border-color:rgba(251,191,36,0.4)!important}
+.dark .app-theme [class~="hover:bg-[#FEF3C7]"]:hover{background-color:rgba(245,158,11,0.15)!important}
+.dark .app-theme [class~="text-amber-800"]{color:#FCD34D!important}
+.dark .app-theme [class~="hover:bg-[#F3F4F6]"]:hover{background-color:#1A1D38!important}
+.dark .app-theme [class~="text-[#0284C7]"]{color:#7DD3FC!important}
+.dark .app-theme [class~="hover:bg-amber-100"]:hover{background-color:rgba(245,158,11,0.15)!important}
+.dark .app-theme [class~="hover:text-red-900"]:hover{color:#FCA5A5!important}
+.dark .app-theme [class~="hover:bg-gray-200"]:hover{background-color:#242850!important}
+.dark .app-theme [class~="hover:bg-red-50"]:hover{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="border-[#A5B4FC]"]{border-color:rgba(129,140,248,0.38)!important}
+.dark .app-theme [class~="focus:bg-white"]:focus{background-color:#111327!important}
+.dark .app-theme [class~="bg-[#DDE1EE]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="border-[#E8EAF4]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="border-[#E8EBFA]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="bg-[#F4F6FD]"]{background-color:#1A1D38!important}
+.dark .app-theme [class~="border-[#EEF2FF]"]{border-color:#2A2F4F!important}
+.dark .app-theme [class~="bg-white/95"]{background-color:rgba(17,19,39,0.95)!important}
+.dark .app-theme [class~="bg-slate-200/80"]{background-color:#242850!important}
+.dark .app-theme [class~="bg-red-50/40"]{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="bg-white/80"]{background-color:rgba(17,19,39,0.8)!important}
+.dark .app-theme [class~="bg-white/90"]{background-color:rgba(17,19,39,0.9)!important}
+.dark .app-theme [class~="bg-white/70"]{background-color:rgba(17,19,39,0.7)!important}
+.dark .app-theme [class~="bg-red-50/80"]{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="bg-red-50/70"]{background-color:rgba(239,68,68,0.16)!important}
+.dark .app-theme [class~="bg-amber-50/70"]{background-color:rgba(245,158,11,0.15)!important}
+.dark .app-theme [style^="color: rgb(13, 15, 28)"],.dark .app-theme [style*="; color: rgb(13, 15, 28)"]{color:#F1F3FF!important}
+.dark .app-theme [style^="color: rgb(15, 23, 42)"],.dark .app-theme [style*="; color: rgb(15, 23, 42)"]{color:#F1F3FF!important}
+.dark .app-theme [style^="color: rgb(17, 24, 39)"],.dark .app-theme [style*="; color: rgb(17, 24, 39)"]{color:#F1F3FF!important}
+.dark .app-theme [style^="color: rgb(31, 41, 55)"],.dark .app-theme [style*="; color: rgb(31, 41, 55)"]{color:#F1F3FF!important}
+.dark .app-theme [style^="color: rgb(30, 27, 75)"],.dark .app-theme [style*="; color: rgb(30, 27, 75)"]{color:#F1F3FF!important}
+.dark .app-theme [style^="color: rgb(229, 231, 235)"],.dark .app-theme [style*="; color: rgb(229, 231, 235)"]{color:#F1F3FF!important}
+.dark .app-theme [style^="color: rgb(55, 65, 81)"],.dark .app-theme [style*="; color: rgb(55, 65, 81)"]{color:#D5DAEC!important}
+.dark .app-theme [style^="color: rgb(51, 65, 85)"],.dark .app-theme [style*="; color: rgb(51, 65, 85)"]{color:#D5DAEC!important}
+.dark .app-theme [style^="color: rgb(71, 85, 105)"],.dark .app-theme [style*="; color: rgb(71, 85, 105)"]{color:#D5DAEC!important}
+.dark .app-theme [style^="color: rgb(75, 85, 99)"],.dark .app-theme [style*="; color: rgb(75, 85, 99)"]{color:#B8C0D6!important}
+.dark .app-theme [style^="color: rgb(107, 114, 128)"],.dark .app-theme [style*="; color: rgb(107, 114, 128)"]{color:#A3ACC4!important}
+.dark .app-theme [style^="color: rgb(100, 116, 139)"],.dark .app-theme [style*="; color: rgb(100, 116, 139)"]{color:#A3ACC4!important}
+.dark .app-theme [style^="color: rgb(148, 163, 184)"],.dark .app-theme [style*="; color: rgb(148, 163, 184)"]{color:#A3ACC4!important}
+.dark .app-theme [style^="color: rgb(55, 48, 163)"],.dark .app-theme [style*="; color: rgb(55, 48, 163)"]{color:#A5B4FC!important}
+.dark .app-theme [style^="color: rgb(49, 46, 129)"],.dark .app-theme [style*="; color: rgb(49, 46, 129)"]{color:#C7D2FE!important}
+.dark .app-theme [style^="color: rgb(109, 40, 217)"],.dark .app-theme [style*="; color: rgb(109, 40, 217)"]{color:#C4B5FD!important}
+.dark .app-theme [style^="color: rgb(124, 58, 237)"],.dark .app-theme [style*="; color: rgb(124, 58, 237)"]{color:#C4B5FD!important}
+.dark .app-theme [style^="color: rgb(165, 180, 252)"],.dark .app-theme [style*="; color: rgb(165, 180, 252)"]{color:#A5B4FC!important}
+.dark .app-theme [style^="color: rgb(5, 150, 105)"],.dark .app-theme [style*="; color: rgb(5, 150, 105)"]{color:#34D399!important}
+.dark .app-theme [style^="color: rgb(4, 120, 87)"],.dark .app-theme [style*="; color: rgb(4, 120, 87)"]{color:#6EE7B7!important}
+.dark .app-theme [style^="color: rgb(6, 95, 70)"],.dark .app-theme [style*="; color: rgb(6, 95, 70)"]{color:#6EE7B7!important}
+.dark .app-theme [style^="color: rgb(220, 38, 38)"],.dark .app-theme [style*="; color: rgb(220, 38, 38)"]{color:#F87171!important}
+.dark .app-theme [style^="color: rgb(185, 28, 28)"],.dark .app-theme [style*="; color: rgb(185, 28, 28)"]{color:#FCA5A5!important}
+.dark .app-theme [style^="color: rgb(153, 27, 27)"],.dark .app-theme [style*="; color: rgb(153, 27, 27)"]{color:#FCA5A5!important}
+.dark .app-theme [style^="color: rgb(217, 119, 6)"],.dark .app-theme [style*="; color: rgb(217, 119, 6)"]{color:#FBBF24!important}
+.dark .app-theme [style^="color: rgb(146, 64, 14)"],.dark .app-theme [style*="; color: rgb(146, 64, 14)"]{color:#FCD34D!important}
+.dark .app-theme [style^="color: rgb(180, 83, 9)"],.dark .app-theme [style*="; color: rgb(180, 83, 9)"]{color:#FCD34D!important}
+.dark .app-theme [style^="color: rgb(14, 116, 144)"],.dark .app-theme [style*="; color: rgb(14, 116, 144)"]{color:#67E8F9!important}
+.dark .app-theme [style^="color: rgb(8, 145, 178)"],.dark .app-theme [style*="; color: rgb(8, 145, 178)"]{color:#67E8F9!important}
+.dark .app-theme [style^="color: rgb(21, 94, 117)"],.dark .app-theme [style*="; color: rgb(21, 94, 117)"]{color:#67E8F9!important}
+.dark .app-theme [style^="color: rgb(2, 132, 199)"],.dark .app-theme [style*="; color: rgb(2, 132, 199)"]{color:#7DD3FC!important}
+.dark .app-theme [style^="color: rgb(192, 196, 214)"],.dark .app-theme [style*="; color: rgb(192, 196, 214)"]{color:#8F99B3!important}
+.dark .app-theme .row-chip{background:rgba(129,140,248,.18)!important;color:#C7D2FE!important;--tw-ring-color:rgba(255,255,255,.08)}
+.dark .app-theme [style*="rgb(247, 248, 255)"]{background:#0A0B18!important}
+.dark .app-theme [style*="background: white"]{background:#111327!important}
+.dark .app-theme .pave-card-interactive:hover{border-color:rgba(129,140,248,.5)}

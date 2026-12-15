@@ -673,7 +673,7 @@ export default function App() {
           </Suspense>
         ) : (
           /* Full Desktop/Laptop Web Application (with mobile responsiveness) */
-          <div className="w-full bg-[#F7F8FF] dark:bg-[#0A0B18] flex flex-col transition-colors">
+          <div className="app-theme w-full bg-[#F7F8FF] dark:bg-[#0A0B18] flex flex-col transition-colors">
             <MobileApp
               initialScreen={hasSession ? restoredScreen : targetAuth === "login" ? "login" : "splash"}
               targetAuth={targetAuth}

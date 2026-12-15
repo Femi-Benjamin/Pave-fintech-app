@@ -23,11 +23,16 @@ import {
   Loader,
   Settings,
   AlertTriangle,
+  Sun,
+  Moon,
+  Monitor,
 } from "lucide-react";
 import { Avatar, Badge, Input, PaveBtn, ScreenHeader } from "../components/UI";
 import { extractImageUrl, isHttpUrl } from "../utils/avatar";
 import { Screen } from "../pave-data";
 import { useLocalStore } from "../hooks/useLocalStore";
+import { useThemePreference } from "../lib/theme";
+import type { ThemePreference } from "../lib/theme";
 import { ProfileScreenSkeleton } from "../components/Skeleton";
 import { getApiErrorMessage, extractUserIdFromToken } from "../api/auth";
 import { getToken, setToken, isTokenValid } from "../lib/authStorage";
@@ -53,6 +58,13 @@ type RowTint = { bg: string; fg: string };
  * description, an optional trailing visual + action label, and a chevron.
  * The whole card is a single button so it is one keyboard/tap target.
  */
+const THEME_ORDER: ThemePreference[] = ["system", "light", "dark"];
+const THEME_LABELS: Record<ThemePreference, string> = {
+  system: "Match device",
+  light: "Light",
+  dark: "Dark",
+};
+
 function ProfileRow({
   icon,
   tint,
@@ -83,7 +95,7 @@ function ProfileRow({
       }`}
     >
       <span
-        className={`flex shrink-0 items-center justify-center rounded-xl ring-1 ring-black/5 ${
+        className={`row-chip flex shrink-0 items-center justify-center rounded-xl ring-1 ring-black/5 ${
           compact ? "h-10 w-10" : "h-11 w-11"
         }`}
         style={{ background: tint.bg, color: tint.fg }}
@@ -181,6 +193,9 @@ export function ProfileScreen({
     (authUser as any)?.image ||
     (authUser as any)?.face;
 
+  const [themePref, setThemePref] = useThemePreference();
+  const ThemeIcon =
+    themePref === "dark" ? Moon : themePref === "light" ? Sun : Monitor;
   const payingProductsCount = products.filter((p) => p.paid > 0).length;
   const fullName =
     [profileUser?.firstName, profileUser?.lastName]
@@ -447,7 +462,7 @@ export function ProfileScreen({
                 ? "..."
                 : String(savingsQuery.data?.data.savings.length ?? 0),
             ],
-            ["Products", String(payingProductsCount || 1)],
+            ["Products", String(payingProductsCount)],
           ].map(([k, v]) => (
             <div
               key={k}
@@ -478,7 +493,10 @@ export function ProfileScreen({
           Profile Settings
         </h3>
         <div className="stagger grid grid-cols-1 items-start gap-x-8 gap-y-8 lg:grid-cols-2">
-          <section aria-labelledby="profile-account-heading">
+          <section
+            aria-labelledby="profile-account-heading"
+            className="lg:col-start-1 lg:row-start-1"
+          >
             <h4
               id="profile-account-heading"
               className="mb-3 text-base font-bold text-[#0D0F1C]"
@@ -532,7 +550,7 @@ export function ProfileScreen({
             </div>
           </section>
 
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <section aria-labelledby="profile-prefs-heading">
               <h4
                 id="profile-prefs-heading"
@@ -562,6 +580,20 @@ export function ProfileScreen({
                   subtitle="Install the app, security checks and account options"
                   onClick={() => onNav("settings")}
                 />
+                <ProfileRow
+                  icon={<ThemeIcon size={20} />}
+                  tint={{ bg: "#FFF7ED", fg: "#C2410C" }}
+                  title="Appearance"
+                  subtitle={`Theme: ${THEME_LABELS[themePref]}. Tap to change`}
+                  action={THEME_LABELS[themePref]}
+                  onClick={() =>
+                    setThemePref(
+                      THEME_ORDER[
+                        (THEME_ORDER.indexOf(themePref) + 1) % THEME_ORDER.length
+                      ],
+                    )
+                  }
+                />
               </div>
             </section>
 
@@ -590,23 +622,23 @@ export function ProfileScreen({
                   onClick={() => openPanel("terms")}
                 />
               </div>
-              <button
-                type="button"
-                onClick={() => {
-                  logout();
-                  onNav("login");
-                }}
-                className="mt-3 flex w-full items-center gap-4 rounded-2xl border border-[#FCA5A5] bg-[#FEF2F2] p-4 transition-all duration-200 hover:bg-[#FEE2E2] hover:shadow-md active:scale-[0.99] cursor-pointer"
-              >
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-[#FCA5A5]/60">
-                  <LogOut size={20} className="text-[#DC2626]" />
-                </span>
-                <span className="text-[15px] font-semibold text-[#B91C1C]">
-                  Sign Out
-                </span>
-              </button>
             </section>
           </div>
+        <button
+          type="button"
+          onClick={() => {
+            logout();
+            onNav("login");
+          }}
+          className="flex w-full lg:col-start-1 lg:row-start-2 items-center gap-4 rounded-2xl border border-[#FCA5A5] bg-[#FEF2F2] p-4 transition-all duration-200 hover:bg-[#FEE2E2] hover:shadow-md active:scale-[0.99] cursor-pointer"
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-[#FCA5A5]/60">
+            <LogOut size={20} className="text-[#DC2626]" />
+          </span>
+          <span className="text-[15px] font-semibold text-[#B91C1C]">
+            Sign Out
+          </span>
+        </button>
         </div>
       </div>
       <AnimatePresence>
@@ -1049,6 +1081,7 @@ export function ProfileScreen({
 
 export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
   const { authUser, logout } = useLocalStore();
+  const [themePref, setThemePref] = useThemePreference();
   const [notifications, setNotifications] = useState(
     () => localStorage.getItem("pave_notifications_enabled") !== "false",
   );
@@ -1159,6 +1192,45 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
       <ScreenHeader title="Settings" onBack={() => onNav("profile")} />
       <div className="flex-1 px-6 py-6 flex flex-col gap-4 w-full max-w-2xl mx-auto stagger">
         <InstallAppButton />
+        <section
+          aria-labelledby="appearance-heading"
+          className="pave-card !rounded-xl p-4"
+        >
+          <div
+            id="appearance-heading"
+            className="text-[15px] font-semibold text-[#0D0F1C]"
+          >
+            Appearance
+          </div>
+          <div className="mb-3 text-[13px] text-[#4B5563]">
+            Choose a light or dark look, or follow your device.
+          </div>
+          <div
+            role="radiogroup"
+            aria-labelledby="appearance-heading"
+            className="grid grid-cols-3 gap-2"
+          >
+            {(
+              [
+                ["light", "Light", Sun],
+                ["dark", "Dark", Moon],
+                ["system", "Device", Monitor],
+              ] as const
+            ).map(([value, label, Icon]) => (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={themePref === value}
+                onClick={() => setThemePref(value)}
+                className={`flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${themePref === value ? "border-[#3730A3] bg-[#3730A3] text-white" : "border-[#E2E6F3] bg-white text-[#374151] hover:bg-[#F5F6FD]"}`}
+              >
+                <Icon size={16} />
+                {label}
+              </button>
+            ))}
+          </div>
+        </section>
         {[
           {
             label: "Push Notifications",
@@ -1364,7 +1436,9 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
           </PaveBtn>
         </section>
         <div className="bg-[#F1F3FB] rounded-xl p-3 text-center text-[13px] text-[#4B5563]">
-          PAVEPADI v2.0.1 · Member ID: PAV-20240614
+          {userId
+            ? `PAVEPADI · Member ID: ${userId.length > 12 ? `${userId.slice(0, 6)}…${userId.slice(-4)}` : userId}`
+            : "PAVEPADI"}
         </div>
       </div>
 
