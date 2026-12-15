@@ -46,6 +46,85 @@ import type { UpdateProfilePayload } from "../api/auth";
 type ProfilePanel =
   "personal" | "kyc" | "bank" | "notifications" | "security" | "help" | "terms";
 
+type RowTint = { bg: string; fg: string };
+
+/**
+ * One settings card: icon tile, title (+ optional status badge), a one-line
+ * description, an optional trailing visual + action label, and a chevron.
+ * The whole card is a single button so it is one keyboard/tap target.
+ */
+function ProfileRow({
+  icon,
+  tint,
+  title,
+  subtitle,
+  badge,
+  trailing,
+  action,
+  compact = false,
+  onClick,
+}: {
+  icon: React.ReactNode;
+  tint: RowTint;
+  title: string;
+  subtitle?: string;
+  badge?: React.ReactNode;
+  trailing?: React.ReactNode;
+  action?: string;
+  compact?: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group pave-card pave-card-interactive !rounded-2xl flex w-full items-center text-left cursor-pointer ${
+        compact ? "gap-3 p-3.5" : "gap-4 p-4"
+      }`}
+    >
+      <span
+        className={`flex shrink-0 items-center justify-center rounded-xl ring-1 ring-black/5 ${
+          compact ? "h-10 w-10" : "h-11 w-11"
+        }`}
+        style={{ background: tint.bg, color: tint.fg }}
+      >
+        {icon}
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-2">
+          <span
+            className={`text-[15px] font-semibold text-[#0D0F1C] ${
+              compact ? "whitespace-nowrap" : ""
+            }`}
+          >
+            {title}
+          </span>
+          {badge}
+        </span>
+        {subtitle && (
+          <span
+            className={`mt-0.5 block text-[13px] leading-snug text-[#4B5563] ${
+              compact ? "truncate" : ""
+            }`}
+          >
+            {subtitle}
+          </span>
+        )}
+      </span>
+      {trailing}
+      {action && (
+        <span className="hidden shrink-0 items-center rounded-lg border border-[#C7D2FE] bg-white px-3 py-1.5 text-sm font-semibold text-[#312E81] transition-colors group-hover:bg-[#EEF2FF] sm:inline-flex">
+          {action}
+        </span>
+      )}
+      <ChevronRight
+        size={18}
+        className="shrink-0 text-[#6B7280] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#3730A3]"
+      />
+    </button>
+  );
+}
+
 export function ProfileScreen({
   onNav,
   onBackToWebsite,
@@ -94,6 +173,13 @@ export function ProfileScreen({
   });
   const [profileSuccess, setProfileSuccess] = useState("");
   const profileUser = profileQuery.data?.user ?? authUser;
+  const avatarSrc =
+    avatarPreview ||
+    (profileUser as any)?.image ||
+    (profileUser as any)?.face ||
+    (profileUser as any)?.profileImage ||
+    (authUser as any)?.image ||
+    (authUser as any)?.face;
 
   const payingProductsCount = products.filter((p) => p.paid > 0).length;
   const fullName =
@@ -114,6 +200,11 @@ export function ProfileScreen({
     : isKycVerified
       ? "KYC Verified"
       : "KYC Pending";
+  const kycChipLabel = isKycVerified
+    ? "Verified"
+    : kycStatus
+      ? `${kycStatus.charAt(0).toUpperCase()}${kycStatus.slice(1)}`
+      : "Pending";
 
   useEffect(() => {
     if (!activePanel) return;
@@ -165,6 +256,11 @@ export function ProfileScreen({
     });
   };
 
+  const openPanel = (panel: ProfilePanel) => {
+    setActivePanel(panel);
+    if (panel === "bank") void accountDetailsQuery.refetch();
+  };
+
   const panelTitles: Record<ProfilePanel, string> = {
     personal: "Personal Information",
     kyc: "KYC & Verification",
@@ -193,19 +289,7 @@ export function ProfileScreen({
         className="px-6 pt-14 pb-8 flex flex-col items-center"
       >
         <div className="relative mb-4 rounded-full ring-4 ring-white/20 shadow-xl shadow-black/25">
-          <Avatar
-            name={fullName}
-            size={80}
-            color="#6366F1"
-            src={
-              avatarPreview ||
-              (profileUser as any)?.image ||
-              (profileUser as any)?.face ||
-              (profileUser as any)?.profileImage ||
-              (authUser as any)?.image ||
-              (authUser as any)?.face
-            }
-          />
+          <Avatar name={fullName} size={80} color="#6366F1" src={avatarSrc} />
           <input
             ref={imageInputRef}
             type="file"
@@ -386,123 +470,144 @@ export function ProfileScreen({
         )}
       </div>
 
-      <div className="px-6 py-6 flex flex-col gap-2.5 w-full max-w-2xl mx-auto stagger">
-        {[
-          {
-            icon: <User size={18} />,
-            label: "Personal Information",
-            group: "Account",
-            color: "#3730A3",
-            bg: "#EEF2FF",
-            panel: "personal" as const,
-          },
-          {
-            icon: <Shield size={18} />,
-            label: "KYC & Verification",
-            group: "Account",
-            color: "#047857",
-            bg: "#ECFDF5",
-            panel: "kyc" as const,
-          },
-          {
-            icon: <Landmark size={18} />,
-            label: "Bank Accounts",
-            group: "Account",
-            color: "#B45309",
-            bg: "#FFFBEB",
-            panel: "bank" as const,
-          },
-          {
-            icon: <Bell size={18} />,
-            label: "Notifications",
-            group: "Preferences & security",
-            color: "#7C3AED",
-            bg: "#F5F3FF",
-            panel: "notifications" as const,
-          },
-          {
-            icon: <Lock size={18} />,
-            label: "Security & Password",
-            group: "Preferences & security",
-            color: "#0891B2",
-            bg: "#ECFEFF",
-            panel: "security" as const,
-          },
-          {
-            icon: <Settings size={18} />,
-            label: "Settings",
-            group: "Preferences & security",
-            color: "#4F46E5",
-            bg: "#EEF2FF",
-            panel: "settings-nav" as const,
-          },
-          {
-            icon: <HelpCircle size={18} />,
-            label: "Help & Support",
-            group: "Support",
-            color: "#374151",
-            bg: "#F3F4F6",
-            panel: "help" as const,
-          },
-          {
-            icon: <BookOpen size={18} />,
-            label: "Terms & Privacy",
-            group: "Support",
-            color: "#374151",
-            bg: "#F3F4F6",
-            panel: "terms" as const,
-          },
-        ].map((item, index, items) => (
-          <React.Fragment key={item.label}>
-            {(index === 0 || items[index - 1].group !== item.group) && (
-              <p className="px-1 pt-3 first:pt-0 text-xs font-bold uppercase tracking-wider text-[#4B5563]">
-                {item.group}
-              </p>
-            )}
-            <button
-              onClick={() => {
-                if ((item.panel as string) === "settings-nav") {
-                  onNav("settings");
-                } else if (item.panel === "personal") {
-                  openProfileEditor();
-                } else {
-                  setActivePanel(item.panel as ProfilePanel);
-                  if (item.panel === "bank") void accountDetailsQuery.refetch();
-                }
-              }}
-              className="group pave-card pave-card-interactive !rounded-xl flex items-center gap-4 p-4 text-left cursor-pointer"
-            >
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ring-1 ring-black/5"
-                style={{ background: item.bg, color: item.color }}
-              >
-                {item.icon}
-              </div>
-              <span className="flex-1 text-left text-[15px] font-semibold text-[#0D0F1C]">
-                {item.label}
-              </span>
-              <ChevronRight
-                size={18}
-                className="text-[#6B7280] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-[#3730A3]"
-              />
-            </button>
-          </React.Fragment>
-        ))}
-        <button
-          onClick={() => {
-            logout();
-            onNav("login");
-          }}
-          className="flex items-center gap-4 p-4 bg-[#FEF2F2] rounded-xl border border-[#FCA5A5] mt-4 hover:bg-[#FEE2E2] hover:shadow-md active:scale-[0.99] transition-all duration-200 cursor-pointer"
+      <div className="mx-auto w-full max-w-5xl px-6 py-8">
+        <h3
+          className="mb-6 text-2xl font-bold text-[#0D0F1C]"
+          style={{ fontFamily: "var(--font-family-display)" }}
         >
-          <div className="w-10 h-10 rounded-xl bg-white flex items-center justify-center ring-1 ring-[#FCA5A5]/60">
-            <LogOut size={18} className="text-[#DC2626]" />
+          Profile Settings
+        </h3>
+        <div className="stagger grid grid-cols-1 items-start gap-x-8 gap-y-8 lg:grid-cols-2">
+          <section aria-labelledby="profile-account-heading">
+            <h4
+              id="profile-account-heading"
+              className="mb-3 text-base font-bold text-[#0D0F1C]"
+            >
+              Account
+            </h4>
+            <div className="flex flex-col gap-3">
+              <ProfileRow
+                icon={<User size={20} />}
+                tint={{ bg: "#EEF2FF", fg: "#3730A3" }}
+                title="Personal Information"
+                subtitle="Edit your phone, address, city and state"
+                trailing={
+                  <span className="hidden sm:block">
+                    <Avatar
+                      name={fullName}
+                      size={32}
+                      color="#6366F1"
+                      src={avatarSrc}
+                    />
+                  </span>
+                }
+                action="Edit"
+                onClick={openProfileEditor}
+              />
+              <ProfileRow
+                icon={<Shield size={20} />}
+                tint={{ bg: "#ECFDF5", fg: "#047857" }}
+                title="KYC & Verification"
+                badge={
+                  <Badge color={isKycVerified ? "green" : "gold"}>
+                    {kycChipLabel}
+                  </Badge>
+                }
+                subtitle={
+                  isKycVerified
+                    ? "Your identity has been verified"
+                    : "Identity verification is not complete yet"
+                }
+                action={isKycVerified ? "View Details" : "Continue"}
+                onClick={() => openPanel("kyc")}
+              />
+              <ProfileRow
+                icon={<Landmark size={20} />}
+                tint={{ bg: "#FFFBEB", fg: "#B45309" }}
+                title="Bank Accounts"
+                subtitle="View your PAVEPADI account details for transfers"
+                action="View"
+                onClick={() => openPanel("bank")}
+              />
+            </div>
+          </section>
+
+          <div className="flex flex-col gap-8">
+            <section aria-labelledby="profile-prefs-heading">
+              <h4
+                id="profile-prefs-heading"
+                className="mb-3 text-base font-bold text-[#0D0F1C]"
+              >
+                Preferences & Security
+              </h4>
+              <div className="flex flex-col gap-3">
+                <ProfileRow
+                  icon={<Bell size={20} />}
+                  tint={{ bg: "#F5F3FF", fg: "#7C3AED" }}
+                  title="Notifications"
+                  subtitle={`Push ${notificationsEnabled ? "on" : "off"} · Savings reminders ${savingsRemindersEnabled ? "on" : "off"}`}
+                  onClick={() => openPanel("notifications")}
+                />
+                <ProfileRow
+                  icon={<Lock size={20} />}
+                  tint={{ bg: "#ECFEFF", fg: "#0E7490" }}
+                  title="Security & Password"
+                  subtitle="Reset your password and review security tips"
+                  onClick={() => openPanel("security")}
+                />
+                <ProfileRow
+                  icon={<Settings size={20} />}
+                  tint={{ bg: "#EEF2FF", fg: "#4F46E5" }}
+                  title="Settings"
+                  subtitle="Install the app, security checks and account options"
+                  onClick={() => onNav("settings")}
+                />
+              </div>
+            </section>
+
+            <section aria-labelledby="profile-support-heading">
+              <h4
+                id="profile-support-heading"
+                className="mb-3 text-base font-bold text-[#0D0F1C]"
+              >
+                Support & Actions
+              </h4>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <ProfileRow
+                  icon={<HelpCircle size={20} />}
+                  tint={{ bg: "#F3F4F6", fg: "#374151" }}
+                  title="Help & Support"
+                  subtitle="FAQs & guidance"
+                  compact
+                  onClick={() => openPanel("help")}
+                />
+                <ProfileRow
+                  icon={<BookOpen size={20} />}
+                  tint={{ bg: "#F3F4F6", fg: "#374151" }}
+                  title="Terms & Privacy"
+                  subtitle="Legal policies"
+                  compact
+                  onClick={() => openPanel("terms")}
+                />
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  logout();
+                  onNav("login");
+                }}
+                className="mt-3 flex w-full items-center gap-4 rounded-2xl border border-[#FCA5A5] bg-[#FEF2F2] p-4 transition-all duration-200 hover:bg-[#FEE2E2] hover:shadow-md active:scale-[0.99] cursor-pointer"
+              >
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white ring-1 ring-[#FCA5A5]/60">
+                  <LogOut size={20} className="text-[#DC2626]" />
+                </span>
+                <span className="text-[15px] font-semibold text-[#B91C1C]">
+                  Sign Out
+                </span>
+              </button>
+            </section>
           </div>
-          <span className="text-[15px] font-semibold text-[#B91C1C]">
-            Sign Out
-          </span>
-        </button>
-        <div className="h-4" />
+        </div>
       </div>
       <AnimatePresence>
         {activePanel && (
