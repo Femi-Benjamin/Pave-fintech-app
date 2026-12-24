@@ -8,7 +8,7 @@ export const LEGAL = {
   brand: "PAVEPADI",
   entity: "Paceployt Ltd",
   website: "https://pavepadi.com",
-  effectiveDate: "23 November 2026",
+  effectiveDate: "25 December 2026",
   /**
    * Support channels. Leave a value empty to hide that channel; the Help
    * Centre then points users to the in-app Help & Support section instead.
