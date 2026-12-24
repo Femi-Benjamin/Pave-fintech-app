@@ -741,7 +741,7 @@ export function RegisterScreen({
                   onClick={onBackToWebsite}
                   className="text-sm sm:text-[15px] text-[#3730A3] font-bold cursor-pointer hover:underline"
                 >
-                  Website
+                  Pavepadi
                 </button>
               )}
             </div>
@@ -763,7 +763,7 @@ export function RegisterScreen({
                   onClick={onBackToWebsite}
                   className="hidden md:flex items-center text-sm sm:text-[15px] text-[#3730A3] font-bold cursor-pointer hover:underline shrink-0"
                 >
-                  Website
+                  Pavepadi
                 </button>
               )}
             </div>
