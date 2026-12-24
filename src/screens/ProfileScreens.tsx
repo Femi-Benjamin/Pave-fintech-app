@@ -1,4 +1,5 @@
 import { InstallAppButton } from "../pwa/InstallExperience";
+import { PinSettings } from "../components/PinSettings";
 import { HelpCenterView, LegalDocumentView } from "../components/LegalViews";
 import { LEGAL_DOCUMENTS } from "../content/legal";
 import type { LegalSlug } from "../content/legal";
@@ -1092,6 +1093,7 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
   const [securityAnswer, setSecurityAnswer] = useState("");
   const [securityAnswerOpen, setSecurityAnswerOpen] = useState(false);
   const [mfaOpen, setMfaOpen] = useState(false);
+  const [pinOpen, setPinOpen] = useState(false);
   const [securityMessage, setSecurityMessage] = useState("");
   const [mfaMessage, setMfaMessage] = useState("");
   const [showDeleteModal, setShowDeleteModal] = useState(false);
@@ -1287,7 +1289,9 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
               key={label}
               type="button"
               onClick={() => {
-                if (label === "Two-Factor Auth") {
+                if (label === "Change PIN") {
+                  setPinOpen((open) => !open);
+                } else if (label === "Two-Factor Auth") {
                   setMfaOpen((open) => !open);
                   setMfaMessage("");
                 } else if (label === "Question & Answer Security") {
@@ -1310,6 +1314,7 @@ export function SettingsScreen({ onNav }: { onNav: (s: Screen) => void }) {
             </button>
           ))}
         </div>
+        {pinOpen && <PinSettings />}
         {mfaOpen && (
           <section className="pave-card !rounded-xl p-4 animate-scale-in">
             <h3 className="mb-1 text-[15px] font-semibold text-[#0D0F1C]">

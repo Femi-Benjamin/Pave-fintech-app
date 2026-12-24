@@ -13,7 +13,7 @@ const rawBaseUrl =
 // In production, route API calls through the site's origin. This avoids
 // browser CORS failures when the API host does not allow the deployed domain.
 // Vercel forwards /api/* to the backend (see vercel.json).
-const baseURL = import.meta.env.PROD ? "" : rawBaseUrl.replace(/\/api\/v1$/, "");
+const baseURL = import.meta.env?.PROD ? "" : rawBaseUrl.replace(/\/api\/v1$/, "");
 
 export const api = axios.create({
   baseURL,
