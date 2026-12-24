@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { PaveBtn, ScreenHeader } from "../components/UI";
 import { PurchaseSuccess } from "../components/PurchaseSuccess";
+import { PinPrompt } from "../components/PinPrompt";
 import { Screen, fmt } from "../pave-data";
 import { useLocalStore } from "../hooks/useLocalStore";
 import { getAuthenticatedUserId } from "../api/auth";
@@ -78,6 +79,7 @@ export function TransferScreen({ onNav }: { onNav: (s: Screen) => void }) {
 
   // Review & execution state
   const [transferError, setTransferError] = useState("");
+  const [pinOpen, setPinOpen] = useState(false);
   const [initiatedTransaction, setInitiatedTransaction] = useState<TransferTransaction | null>(null);
   const initiatedAt = useMemo(() => new Date(), [initiatedTransaction]);
   const queryClient = useQueryClient();
@@ -199,7 +201,7 @@ export function TransferScreen({ onNav }: { onNav: (s: Screen) => void }) {
     !verifyMutation.isPending;
 
   // Submit transfer
-  const handleConfirmTransfer = async () => {
+  const handleConfirmTransfer = async (pin: string) => {
     setTransferError("");
     if (typeof navigator !== "undefined" && !navigator.onLine) { setTransferError("Connect to the internet before submitting this transfer."); return; }
     if (!selectedBank || !verifiedAccount) return;
@@ -211,7 +213,9 @@ export function TransferScreen({ onNav }: { onNav: (s: Screen) => void }) {
         bankCode: selectedBank.code,
         reason: reasonValidation.value!,
         walletBalance,
+        pin,
       });
+      setPinOpen(false);
 
       // On success, show initiated state with pending status
       setInitiatedTransaction(res.transaction);
@@ -374,7 +378,17 @@ export function TransferScreen({ onNav }: { onNav: (s: Screen) => void }) {
             </div>
           </div>
 
-          {transferError && (
+          {pinOpen && (
+            <PinPrompt
+              amountLabel={fmt(Number(amount))}
+              pending={transferMutation.isPending}
+              error={transferError}
+              onSubmit={(pin) => void handleConfirmTransfer(pin)}
+              onCancel={() => setPinOpen(false)}
+            />
+          )}
+
+          {transferError && !pinOpen && (
             <div
               role="alert"
               className="rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-700 flex items-start gap-2.5"
@@ -389,7 +403,10 @@ export function TransferScreen({ onNav }: { onNav: (s: Screen) => void }) {
 
           <div className="mt-auto flex flex-col gap-2.5 pt-4">
             <PaveBtn
-              onClick={() => void handleConfirmTransfer()}
+              onClick={() => {
+                setTransferError("");
+                setPinOpen(true);
+              }}
               disabled={transferMutation.isPending}
             >
               {transferMutation.isPending ? (

@@ -1,6 +1,7 @@
 import { api } from "../lib/api-client";
 import { getApiErrorMessage } from "./auth";
 import { isAjoAdmin } from "../utils/admin";
+import { PIN_LENGTH } from "./pin";
 
 export { isAjoAdmin };
 
@@ -47,6 +48,7 @@ export interface MakeTransferPayload {
   accountNumber: string;
   bankCode: string;
   reason: string;
+  pin: string;
   walletBalance?: number;
 }
 
@@ -244,7 +246,7 @@ export async function verifyAccountName(params: {
 
 /**
  * 3. POST /api/v1/transfer/make-transfer
- * Body: { amount: "<string>", accountNumber: "<10 digits>", bankCode: "<bank.code>", reason: "<text>" }
+ * Body: { amount: "<string>", accountNumber: "<10 digits>", bankCode: "<bank.code>", reason: "<text>", pin: "<digits>" }
  * Guarded: requires prior successful verification of bankCode + accountNumber.
  */
 export async function makeTransfer(
@@ -282,11 +284,17 @@ export async function makeTransfer(
     throw new Error(reasonValidation.error || "Reason is required.");
   }
 
+  const pin = String(payload.pin ?? "");
+  if (!/^\d+$/.test(pin) || pin.length !== PIN_LENGTH) {
+    throw new Error("Enter your transaction PIN.");
+  }
+
   const requestBody = {
     amount: amtValidation.value!,
     accountNumber: accValidation.value!,
     bankCode: cleanBankCode,
     reason: reasonValidation.value!,
+    pin,
   };
 
   const { data } = await api.post<MakeTransferResponse>(

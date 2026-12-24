@@ -7,8 +7,8 @@ import { PIN_LENGTH, savePin, validatePin, type PinMode } from "../api/pin";
 
 const digits = (value: string) => value.replace(/\D/g, "").slice(0, PIN_LENGTH);
 
-export function PinSettings() {
-  const [mode, setMode] = useState<PinMode>("update");
+export function PinSettings({ initialMode = "update" }: { initialMode?: PinMode }) {
+  const [mode, setMode] = useState<PinMode>(initialMode);
   const [pin, setPin] = useState("");
   const [confirmPin, setConfirmPin] = useState("");
   const [problem, setProblem] = useState("");

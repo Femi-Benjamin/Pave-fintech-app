@@ -134,12 +134,13 @@ test("Transfer API: makeTransfer body has exact keys: amount, accountNumber, ban
       accountNumber: "0123456789",
       bankCode: "044",
       reason: "Test transfer",
+      pin: "4826",
       walletBalance: 50000,
     });
 
     assert.ok(postedBody);
     const keys = Object.keys(postedBody).sort();
-    assert.deepEqual(keys, ["accountNumber", "amount", "bankCode", "reason"]);
+    assert.deepEqual(keys, ["accountNumber", "amount", "bankCode", "pin", "reason"]);
     assert.equal(typeof postedBody.amount, "string");
     assert.equal(postedBody.amount, "20000");
     assert.equal(postedBody.accountNumber, "0123456789");
@@ -163,6 +164,7 @@ test("Transfer API Guard: makeTransfer cannot be called before verification succ
         accountNumber: "9876543210",
         bankCode: "035",
         reason: "Unverified transfer",
+        pin: "4826",
         walletBalance: 10000,
       });
     },
