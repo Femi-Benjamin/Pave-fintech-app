@@ -6,6 +6,7 @@ import "./index.css";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { initMonitoring } from "./lib/monitoring";
 import { PwaProvider } from "./pwa/PwaProvider";
+import { PinGate } from "./components/PinGate";
 import { getPublicInfoRoute } from "./lib/publicRoutes";
 
 initMonitoring();
@@ -32,6 +33,7 @@ if (publicRoute) {
         <ErrorBoundary>
           <App />
         </ErrorBoundary>
+        <PinGate />
       </QueryClientProvider>
     </PwaProvider>,
   );

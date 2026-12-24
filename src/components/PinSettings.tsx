@@ -9,14 +9,17 @@ const digits = (value: string) => value.replace(/\D/g, "").slice(0, PIN_LENGTH);
 
 export function PinSettings({ initialMode = "update" }: { initialMode?: PinMode }) {
   const [mode, setMode] = useState<PinMode>(initialMode);
+  const [oldPin, setOldPin] = useState("");
   const [pin, setPin] = useState("");
   const [confirmPin, setConfirmPin] = useState("");
   const [problem, setProblem] = useState("");
   const [done, setDone] = useState("");
 
   const mutation = useMutation({
-    mutationFn: () => savePin(mode, { pin, confirmPin }),
+    mutationFn: () =>
+      savePin(mode, mode === "update" ? { oldPin, pin, confirmPin } : { pin, confirmPin }),
     onSuccess: (res) => {
+      setOldPin("");
       setPin("");
       setConfirmPin("");
       setDone(res?.message || "Your transaction PIN has been saved.");
@@ -33,7 +36,7 @@ export function PinSettings({ initialMode = "update" }: { initialMode?: PinMode 
     event.preventDefault();
     if (mutation.isPending) return;
     reset();
-    const invalid = validatePin({ pin, confirmPin });
+    const invalid = validatePin({ pin, confirmPin, oldPin }, mode);
     if (invalid) setProblem(invalid);
     else mutation.mutate();
   };
@@ -51,6 +54,10 @@ export function PinSettings({ initialMode = "update" }: { initialMode?: PinMode 
         Choose a {PIN_LENGTH}-digit PIN. Don't share it with anyone.
       </p>
       <form onSubmit={submit} className="flex flex-col gap-3">
+        {mode === "update" && (
+          <Input label="Current PIN" type="password" value={oldPin}
+            onChange={(v: string) => { setOldPin(digits(v)); reset(); }} />
+        )}
         <Input label="New PIN" type="password" value={pin}
           onChange={(v: string) => { setPin(digits(v)); reset(); }} />
         <Input label="Confirm PIN" type="password" value={confirmPin}
@@ -58,7 +65,7 @@ export function PinSettings({ initialMode = "update" }: { initialMode?: PinMode 
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
         {done && <p role="status" className="text-sm text-green-700">{done}</p>}
         <PaveBtn type="submit"
-          disabled={!pin || !confirmPin || mutation.isPending}>
+          disabled={!pin || !confirmPin || (mode === "update" && !oldPin) || mutation.isPending}>
           {mutation.isPending ? (
             <><Loader size={16} className="animate-spin" />Saving...</>
           ) : mode === "create" ? "Create PIN" : "Change PIN"}

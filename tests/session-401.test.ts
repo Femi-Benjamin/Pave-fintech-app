@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { api } from "../src/lib/api-client";
 import { setToken, getToken, subscribeToAuthLogout } from "../src/lib/authStorage";
+import { registerPinAsker } from "../src/lib/pinGate";
 
 function fakeJwt() {
   const payload = Buffer.from(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 3600 })).toString("base64url");
@@ -19,6 +20,7 @@ async function run(balanceStatus: number) {
   (globalThis as any).localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
   (globalThis as any).window = Object.assign(new EventTarget(), { sessionStorage: ss, localStorage: (globalThis as any).localStorage });
   (globalThis as any).CustomEvent ??= class extends Event { detail: any; constructor(t: string, i?: any) { super(t); this.detail = i?.detail; } };
+  registerPinAsker(async () => "4826");
   setToken(fakeJwt());
   let logouts = 0;
   const off = subscribeToAuthLogout(() => { logouts++; });

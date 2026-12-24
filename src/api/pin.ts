@@ -6,12 +6,23 @@ export const PIN_LENGTH = 4;
 export interface PinPayload {
   pin: string;
   confirmPin: string;
+  /** Required when changing an existing PIN. */
+  oldPin?: string;
 }
 
 export type PinMode = "create" | "update";
 
 /** Returns a user-facing problem with the entered PIN, or null if it is fine. */
-export function validatePin({ pin, confirmPin }: PinPayload): string | null {
+export function validatePin(
+  { pin, confirmPin, oldPin }: PinPayload,
+  mode: PinMode = "create",
+): string | null {
+  if (mode === "update") {
+    if (!new RegExp(`^\\d{${PIN_LENGTH}}$`).test(oldPin || "")) {
+      return `Enter your current ${PIN_LENGTH}-digit PIN.`;
+    }
+    if (pin === oldPin) return "Your new PIN must be different from the current one.";
+  }
   if (!new RegExp(`^\\d{${PIN_LENGTH}}$`).test(pin)) {
     return `Your PIN must be ${PIN_LENGTH} digits.`;
   }

@@ -5,6 +5,7 @@ import {
   triggerAuthLogout,
   recordActivity,
 } from "./authStorage";
+import { needsPin, withPin } from "./pinGate";
 
 const rawBaseUrl =
   (typeof import.meta !== "undefined" && import.meta.env?.VITE_API_BASE_URL) ||
@@ -24,7 +25,7 @@ const isAuthEndpointUrl = (url?: string) =>
   !!url && /\/(login|register|forgot-?password|reset-?password)/i.test(url);
 
 // Request interceptor: attach token & validate expiry before sending
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(async (config) => {
   recordActivity();
 
   const token = getToken();
@@ -44,6 +45,10 @@ api.interceptors.request.use((config) => {
 
   if (config.data instanceof FormData) {
     delete config.headers["Content-Type"];
+  }
+
+  if (needsPin(config.method, config.url)) {
+    config.data = await withPin(config.data);
   }
 
   return config;
