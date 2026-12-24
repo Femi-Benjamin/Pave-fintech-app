@@ -41,6 +41,17 @@ export function setThemePreference(pref: ThemePreference) {
   window.dispatchEvent(new Event(EVENT));
 }
 
+/**
+ * Applies the saved theme on every page load and keeps "Device" following the
+ * phone's setting on every screen, not only while Settings is open.
+ */
+export function initTheme() {
+  applyTheme(getThemePreference());
+  window.matchMedia?.("(prefers-color-scheme: dark)").addEventListener?.("change", () => {
+    if (getThemePreference() === "system") applyTheme("system");
+  });
+}
+
 /** Reads and updates the saved theme; keeps "system" in sync with the device. */
 export function useThemePreference() {
   const [pref, setPref] = useState<ThemePreference>(getThemePreference);
@@ -50,14 +61,6 @@ export function useThemePreference() {
     window.addEventListener(EVENT, sync);
     return () => window.removeEventListener(EVENT, sync);
   }, []);
-
-  useEffect(() => {
-    if (pref !== "system") return;
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => applyTheme("system");
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, [pref]);
 
   return [pref, setThemePreference] as const;
 }

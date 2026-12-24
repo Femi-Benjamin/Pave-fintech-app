@@ -5,11 +5,13 @@ import App from "./App.tsx";
 import "./index.css";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { initMonitoring } from "./lib/monitoring";
+import { initTheme } from "./lib/theme";
 import { PwaProvider } from "./pwa/PwaProvider";
 import { PinGate } from "./components/PinGate";
 import { getPublicInfoRoute } from "./lib/publicRoutes";
 
 initMonitoring();
+initTheme();
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: 1, refetchOnWindowFocus: false } },
 });
